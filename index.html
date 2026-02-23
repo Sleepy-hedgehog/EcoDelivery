@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoDelivery — Экологичная доставка продуктов</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-eco { background: linear-gradient(135deg, #059669 0%, #92400e 100%); }
+        .glass-card { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); }
+        .leaf-pattern { background-image: radial-gradient(#059669 1px, transparent 1px); background-size: 20px 20px; }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .slider-thumb::-webkit-slider-thumb {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #059669;
+            cursor: pointer;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="bg-emerald-600 p-2 rounded-lg">
+                        <i data-lucide="leaf" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <span class="text-2xl font-bold text-emerald-800">Eco<span class="text-amber-700">Delivery</span></span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="text-stone-600 hover:text-emerald-700 font-medium transition">О нас</a>
+                    <a href="#products" class="text-stone-600 hover:text-emerald-700 font-medium transition">Продукты</a>
+                    <a href="#calculator" class="text-stone-600 hover:text-emerald-700 font-medium transition">Калькулятор CO₂</a>
+                    <a href="#how-it-works" class="text-stone-600 hover:text-emerald-700 font-medium transition">Как это работает</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button onclick="openModal('login')" class="hidden md:block text-amber-700 font-semibold hover:text-amber-800 transition">
+                        Войти
+                    </button>
+                    <button onclick="openModal('order')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2.5 rounded-full font-semibold shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5">
+                        Заказать доставку
+                    </button>
+                    <button class="md:hidden p-2" onclick="toggleMobileMenu()">
+                        <i data-lucide="menu" class="w-6 h-6 text-stone-700"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-stone-200">
+            <div class="px-4 pt-2 pb-4 space-y-2">
+                <a href="#about" class="block px-3 py-2 text-stone-600 hover:bg-emerald-50 rounded-md">О нас</a>
+                <a href="#products" class="block px-3 py-2 text-stone-600 hover:bg-emerald-50 rounded-md">Продукты</a>
+                <a href="#calculator" class="block px-3 py-2 text-stone-600 hover:bg-emerald-50 rounded-md">Калькулятор CO₂</a>
+                <a href="#how-it-works" class="block px-3 py-2 text-stone-600 hover:bg-emerald-50 rounded-md">Как это работает</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden">
+        <div class="absolute inset-0 leaf-pattern opacity-5"></div>
+        <div class="absolute top-20 right-0 w-96 h-96 bg-emerald-200 rounded-full blur-3xl opacity-30 animate-float"></div>
+        <div class="absolute bottom-0 left-0 w-72 h-72 bg-amber-200 rounded-full blur-3xl opacity-30"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="inline-flex items-center gap-2 bg-emerald-100 text-emerald-800 px-4 py-2 rounded-full text-sm font-semibold mb-6">
+                        <i data-lucide="award" class="w-4 h-4"></i>
+                        Экологичная доставка с нулевым углеродным следом
+                    </div>
+                    <h1 class="text-5xl lg:text-6xl font-bold text-stone-900 leading-tight mb-6">
+                        Продукты, которые <span class="text-emerald-600">заботятся</span> о планете
+                    </h1>
+                    <p class="text-xl text-stone-600 mb-8 leading-relaxed">
+                        Доставляем локальные органические продукты на электротранспорте. 
+                        Узнайте свой углеродный след и компенсируйте его вместе с нами.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="document.getElementById('calculator').scrollIntoView({behavior: 'smooth'})" class="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-4 rounded-full font-bold text-lg shadow-xl hover:shadow-2xl transition flex items-center justify-center gap-2">
+                            <i data-lucide="calculator" class="w-5 h-5"></i>
+                            Рассчитать CO₂ след
+                        </button>
+                        <button onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})" class="bg-white hover:bg-stone-50 text-amber-800 border-2 border-amber-700 px-8 py-4 rounded-full font-bold text-lg transition flex items-center justify-center gap-2">
+                            <i data-lucide="shopping-basket" class="w-5 h-5"></i>
+                            Смотреть продукты
+                        </button>
+                    </div>
+                    
+                    <div class="mt-8 flex items-center gap-6 text-sm text-stone-500">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-emerald-600"></i>
+                            <span>100% биоразлагаемая упаковка</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-emerald-600"></i>
+                            <span>Электротранспорт</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="absolute inset-0 bg-gradient-to-br from-emerald-600 to-amber-700 rounded-3xl transform rotate-3 opacity-10"></div>
+                    <img src="http://static.photos/nature/640x360/42" alt="Eco products" class="relative rounded-3xl shadow-2xl w-full object-cover h-[500px]">
+                    
+                    <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl flex items-center gap-3">
+                        <div class="bg-emerald-100 p-3 rounded-full">
+                            <i data-lucide="tree-pine" class="w-6 h-6 text-emerald-700"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-stone-900">12,450 тонн</p>
+                            <p class="text-sm text-stone-500">CO₂ сэкономлено</p>
+                        </div>
+                    </div>
+                    
+                    <div class="absolute -top-6 -right-6 bg-white p-4 rounded-2xl shadow-xl flex items-center gap-3">
+                        <div class="bg-amber-100 p-3 rounded-full">
+                            <i data-lucide="bike" class="w-6 h-6 text-amber-700"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-stone-900">850+ доставок</p>
+                            <p class="text-sm text-stone-500">Сегодня на велосипедах</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-12 bg-emerald-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <p class="text-4xl font-bold text-emerald-300">50+</p>
+                    <p class="text-emerald-100 mt-1">Локальных фермеров</p>
+                </div>
+                <div>
+                    <p class="text-4xl font-bold text-emerald-300">0%</p>
+                    <p class="text-emerald-100 mt-1">Пластика в упаковке</p>
+                </div>
+                <div>
+                    <p class="text-4xl font-bold text-emerald-300">2 часа</p>
+                    <p class="text-emerald-100 mt-1">Среднее время доставки</p>
+                </div>
+                <div>
+                    <p class="text-4xl font-bold text-emerald-300">98%</p>
+                    <p class="text-emerald-100 mt-1">Довольных клиентов</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-stone-900 mb-4">Почему выбирают экодоставку?</h2>
+                <p class="text-lg text-stone-600">Мы объединяем заботу о природе с удобством. Каждая доставка — это шаг к чистой планете.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="group p-8 rounded-2xl bg-stone-50 hover:bg-emerald-50 transition duration-300 border border-stone-100 hover:border-emerald-200">
+                    <div class="w-14 h-14 bg-emerald-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition">
+                        <i data-lucide="zap" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-stone-900 mb-3">Электротранспорт</h3>
+                    <p class="text-stone-600">Доставляем только на электромобилях и велосипедах. Нулевые выбросы CO₂ в атмосферу.</p>
+                </div>
+                
+                <div class="group p-8 rounded-2xl bg-stone-50 hover:bg-emerald-50 transition duration-300 border border-stone-100 hover:border-emerald-200">
+                    <div class="w-14 h-14 bg-amber-700 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition">
+                        <i data-lucide="package" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-stone-900 mb-3">Без пластика</h3>
+                    <p class="text-stone-600">Используем только биоразлагаемые материалы: крахмал, бамбук и переработанную бумагу.</p>
+                </div>
+                
+                <div class="group p-8 rounded-2xl bg-stone-50 hover:bg-emerald-50 transition duration-300 border border-stone-100 hover:border-emerald-200">
+                    <div class="w-14 h-14 bg-lime-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition">
+                        <i data-lucide="map-pin" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-stone-900 mb-3">Локальные фермеры</h3>
+                    <p class="text-stone-600">Продукты от фермеров в радиусе 100 км. Минимальный след от транспортировки.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-20 bg-stone-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-12">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-stone-900 mb-2">Экопродукты</h2>
+                    <p class="text-stone-600">Свежие, органические, без упаковки</p>
+                </div>
+                <button onclick="openModal('catalog')" class="mt-4 md:mt-0 bg-white border-2 border-emerald-600 text-emerald-700 px-6 py-3 rounded-full font-semibold hover:bg-emerald-50 transition flex items-center gap-2">
+                    <span>Смотреть всё</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Product 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="http://static.photos/food/640x360/1" alt="Vegetables" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-3 left-3 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full">
+                            -30% CO₂
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-stone-900 mb-1">Овощной набор</h3>
+                        <p class="text-sm text-stone-500 mb-3">5 кг, сезонные овощи</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold text-amber-700">1,299 ₽</span>
+                            <button onclick="addToCart('Овощной набор')" class="bg-stone-100 hover:bg-emerald-600 hover:text-white p-2 rounded-lg transition">
+                                <i data-lucide="plus" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="http://static.photos/food/640x360/2" alt="Fruits" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-3 left-3 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full">
+                            Органик
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-stone-900 mb-1">Фруктовая корзина</h3>
+                        <p class="text-sm text-stone-500 mb-3">3 кг, местные фрукты</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold text-amber-700">899 ₽</span>
+                            <button onclick="addToCart('Фруктовая корзина')" class="bg-stone-100 hover:bg-emerald-600 hover:text-white p-2 rounded-lg transition">
+                                <i data-lucide="plus" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="http://static.photos/food/640x360/3" alt="Milk" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-3 left-3 bg-amber-700 text-white text-xs font-bold px-3 py-1 rounded-full">
+                            Стекло
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-stone-900 mb-1">Фермерское молоко</h3>
+                        <p class="text-sm text-stone-500 mb-3">1 л, стеклянная бутылка</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold text-amber-700">159 ₽</span>
+                            <button onclick="addToCart('Фермерское молоко')" class="bg-stone-100 hover:bg-emerald-600 hover:text-white p-2 rounded-lg transition">
+                                <i data-lucide="plus" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="http://static.photos/food/640x360/4" alt="Bread" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-3 left-3 bg-lime-600 text-white text-xs font-bold px-3 py-1 rounded-full">
+                            Свежее
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-stone-900 mb-1">Цельнозерновой хлеб</h3>
+                        <p class="text-sm text-stone-500 mb-3">500 г, без упаковки</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold text-amber-700">129 ₽</span>
+                            <button onclick="addToCart('Цельнозерновой хлеб')" class="bg-stone-100 hover:bg-emerald-600 hover:text-white p-2 rounded-lg transition">
+                                <i data-lucide="plus" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CO2 Calculator Section -->
+    <section id="calculator" class="py-20 bg-gradient-to-br from-emerald-900 via-emerald-800 to-amber-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 leaf-pattern opacity-10"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur px-4 py-2 rounded-full text-sm font-semibold mb-6">
+                        <i data-lucide="calculator" class="w-4 h-4"></i>
+                        Интерактивный калькулятор
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">Рассчитайте углеродный след вашей доставки</h2>
+                    <p class="text-xl text-emerald-100 mb-8">
+                        Узнайте, сколько CO₂ вы экономите, выбирая экологичную доставку вместо обычной. 
+                        Мы покажем эквивалент в посаженных деревьях.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 p-4 bg-white/10 rounded-xl backdrop-blur">
+                            <div class="w-12 h-12 bg-emerald-500 rounded-full flex items-center justify-center">
+                                <i data-lucide="truck" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold">Обычная доставка</p>
+                                <p class="text-sm text-emerald-200">120-150 г CO₂ / 1 км</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 bg-white/10 rounded-xl backdrop-blur">
+                            <div class="w-12 h-12 bg-amber-500 rounded-full flex items-center justify-center">
+                                <i data-lucide="bike" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold">Наша доставка</p>
+                                <p class="text-sm text-emerald-200">0-5 г CO₂ / 1 км</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Calculator Form -->
+                <div class="bg-white text-stone-800 rounded-3xl p-8 shadow-2xl">
+                    <h3 class="text-2xl font-bold mb-6 text-emerald-900">Калькулятор углеродного следа</h3>
+                    
+                    <div class="space-y-6">
+                        <!-- Distance -->
+                        <div>
+                            <label class="block text-sm font-semibold text-stone-700 mb-2">Расстояние доставки (км)</label>
+                            <input type="range" id="distance" min="1" max="50" value="10" class="w-full h-2 bg-stone-200 rounded-lg appearance-none cursor-pointer slider-thumb" oninput="updateCalculator()">
+                            <div class="flex justify-between text-sm text-stone-500 mt-1">
+                                <span>1 км</span>
+                                <span id="distance-value" class="font-bold text-emerald-600 text-lg">10 км</span>
+                                <span>50 км</span>
+                            </div>
+                        </div>
+
+                        <!-- Weight -->
+                        <div>
+                            <label class="block text-sm font-semibold text-stone-700 mb-2">Вес продуктов (кг)</label>
+                            <input type="range" id="weight" min="1" max="20" value="5" class="w-full h-2 bg-stone-200 rounded-lg appearance-none cursor-pointer slider-thumb" oninput="updateCalculator()">
+                            <div class="flex justify-between text-sm text-stone-500 mt-1">
+                                <span>1 кг</span>
+                                <span id="weight-value" class="font-bold text-emerald-600 text-lg">5 кг</span>
+                                <span>20 кг</span>
+                            </div>
+                        </div>
+
+                        <!-- Transport Type -->
+                        <div>
+                            <label class="block text-sm font-semibold text-stone-700 mb-3">Тип транспорта</label>
+                            <div class="grid grid-cols-4 gap-3">
+                                <button type="button" onclick="setTransport('bike')" id="btn-bike" class="transport-btn p-3 border-2 border-emerald-600 bg-emerald-50 rounded-xl text-center transition">
+                                    <i data-lucide="bike" class="w-6 h-6 mx-auto mb-1 text-emerald-600"></i>
+                                    <span class="text-sm font-medium">Велосипед</span>
+                                </button>
+                                <button type="button" onclick="setTransport('electric')" id="btn-electric" class="transport-btn p-3 border-2 border-stone-200 rounded-xl text-center transition hover:border-emerald-400">
+                                    <i data-lucide="zap" class="w-6 h-6 mx-auto mb-1 text-amber-600"></i>
+                                    <span class="text-sm font-medium">Электро</span>
+                                </button>
+                                <button type="button" onclick="setTransport('gas')" id="btn-gas" class="transport-btn p-3 border-2 border-stone-200 rounded-xl text-center transition hover:border-emerald-400">
+                                    <i data-lucide="flame" class="w-6 h-6 mx-auto mb-1 text-orange-600"></i>
+                                    <span class="text-sm font-medium">Газ</span>
+                                </button>
+                                <button type="button" onclick="setTransport('gasoline')" id="btn-gasoline" class="transport-btn p-3 border-2 border-stone-200 rounded-xl text-center transition hover:border-emerald-400">
+                                    <i data-lucide="fuel" class="w-6 h-6 mx-auto mb-1 text-red-600"></i>
+                                    <span class="text-sm font-medium">Бензин</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Packaging -->
+                        <div>
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" id="eco-packaging" checked onchange="updateCalculator()" class="w-5 h-5 text-emerald-600 rounded focus:ring-emerald-500 border-gray-300">
+                                <span class="text-stone-700 font-medium">Биоразлагаемая упаковка (экономит 50г CO₂)</span>
+                            </label>
+                        </div>
+
+                        <!-- Results -->
+                        <div class="bg-gradient-to-r from-emerald-50 to-amber-50 rounded-2xl p-6 border border-emerald-100">
+                            <div class="text-center mb-4">
+                                <p class="text-sm text-stone-600 mb-1">Вы сэкономили</p>
+                                <p class="text-4xl font-bold text-emerald-700" id="saved-co2">0 г CO₂</p>
+                            </div>
+                            
+                            <div class="border-t border-emerald-200 pt-4">
+                                <div class="flex items-center justify-center gap-2 text-amber-800 font-semibold">
+                                    <i data-lucide="tree-pine" class="w-5 h-5"></i>
+                                    <span id="trees-equivalent">Это эквивалентно 0 деревьям</span>
+                                </div>
+                                <p class="text-center text-sm text-stone-600 mt-2" id="comparison-text">
+                                    Обычная доставка выбросила бы в 20 раз больше CO₂
+                                </p>
+                            </div>
+                        </div>
+
+                        <button onclick="openModal('order')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-4 rounded-xl font-bold text-lg transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                            Сделать экозаказ
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-stone-900 mb-4">Как это работает</h2>
+                <p class="text-lg text-stone-600">Простой путь от фермы к вашему столу без вреда природе</p>
+            </div>
+            
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="relative text-center">
+                    <div class="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4 relative z-10">
+                        <span class="text-2xl font-bold text-emerald-700">1</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-stone-900 mb-2">Вы выбираете</h3>
+                    <p class="text-stone-600 text-sm">Собираете корзину из свежих локальных продуктов в нашем каталоге</p>
+                    <div class="hidden md:block absolute top-10 left-[60%] w-full h-0.5 bg-emerald-200"></div>
+                </div>
+                
+                <div class="relative text-center">
+                    <div class="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4 relative z-10">
+                        <span class="text-2xl font-bold text-emerald-700">2</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-stone-900 mb-2">Мы собираем</h3>
+                    <p class="text-stone-600 text-sm">Фермеры получают заказ и собирают урожай утром в день доставки</p>
+                    <div class="hidden md:block absolute top-10 left-[60%] w-full h-0.5 bg-emerald-200"></div>
+                </div>
+                
+                <div class="relative text-center">
+                    <div class="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4 relative z-10">
+                        <span class="text-2xl font-bold text-emerald-700">3</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-stone-900 mb-2">Экодоставка</h3>
+                    <p class="text-stone-600 text-sm">Курьер на велосипеде или электромобиле доставляет заказ за 2 часа</p>
+                    <div class="hidden md:block absolute top-10 left-[60%] w-full h-0.5 bg-emerald-200"></div>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl font-bold text-amber-700">4</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-stone-900 mb-2">Компост</h3>
+                    <p class="text-stone-600 text-sm">Упаковку можно закопать в землю — она разложится за 3 месяца</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 bg-stone-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-stone-900 mb-12">Отзывы экосознательных клиентов</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-current"></i>
+                    </div>
+                    <p class="text-stone-700 mb-6">"Наконец-то доставка без пластика! Калькулятор CO₂ показал, что за год я сэкономила 45 кг углекислого газа. Продукты всегда свежие."</p>
+                    <div class="flex items-center gap-3">
+                        <img src="http://static.photos/people/200x200/1" alt="User" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <p class="font-bold text-stone-900">Анна М.</p>
+                            <p class="text-sm text-stone-500">Подписчик с 2023</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-sm">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-current"></i>
+                    </div>
+                    <p class="text-stone-700 mb-6">"Курьер приехал на велосипеде с большим багажником — это было так круто! Все овощи из ближайшей фермы, чувствуется вкус."</p>
+                    <div class="flex items-center gap-3">
+                        <img src="http://static.photos/people/200x200/2" alt="User" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <p class="font-bold text-stone-900">Дмитрий К.</p>
+                            <p class="text-sm text-stone-500">Активный пользователь</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-sm">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-current"></i>
+                    </div>
+                    <p class="text-stone-700 mb-6">"Упаковка из крахмала — просто магия. Закопала её в огород и через месяц её не стало. Дети в восторге от 'зелёной' доставки."</p>
+                    <div class="flex items-center gap-3">
+                        <img src="http://static.photos/people/200x200/3" alt="User" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <p class="font-bold text-stone-900">Елена В.</p>
+                            <p class="text-sm text-stone-500">Мама троих детей</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-emerald-600 to-amber-700 text-white relative overflow-hidden">
+        <div class="absolute inset-0 leaf-pattern opacity-10"></div>
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">Готовы сделать первый шаг к экожизни?</h2>
+            <p class="text-xl mb-8 text-emerald-100">Присоединяйтесь к 50,000+ семей, которые уже заботятся о планете</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="openModal('order')" class="bg-white text-emerald-800 px-8 py-4 rounded-full font-bold text-lg hover:bg-emerald-50 transition shadow-xl">
+                    Первый заказ со скидкой 20%
+                </button>
+                <button onclick="document.getElementById('calculator').scrollIntoView({behavior: 'smooth'})" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white/10 transition">
+                    Посчитать свой след
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-400 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="bg-emerald-600 p-2 rounded-lg">
+                            <i data-lucide="leaf" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold text-white">Eco<span class="text-amber-500">Delivery</span></span>
+                    </div>
+                    <p class="text-sm">Доставляем будущее. Экологично, быстро, с заботой о планете.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">Навигация</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#about" class="hover:text-emerald-400 transition">О нас</a></li>
+                        <li><a href="#products" class="hover:text-emerald-400 transition">Продукты</a></li>
+                        <li><a href="#calculator" class="hover:text-emerald-400 transition">Калькулятор CO₂</a></li>
+                        <li><a href="#how-it-works" class="hover:text-emerald-400 transition">Как это работает</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">Контакты</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                            <span>+7 (999) 123-45-67</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                            <span>hello@ecodelivery.ru</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            <span>Москва, ул. Зелёная, 42</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">Мы в соцсетях</h4>
+                    <div class="flex gap-4">
+                        <a href="#" onclick="openModal('social')" class="w-10 h-10 bg-stone-800 rounded-full flex items-center justify-center hover:bg-emerald-600 transition">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" onclick="openModal('social')" class="w-10 h-10 bg-stone-800 rounded-full flex items-center justify-center hover:bg-emerald-600 transition">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" onclick="openModal('social')" class="w-10 h-10 bg-stone-800 rounded-full flex items-center justify-center hover:bg-emerald-600 transition">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-stone-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm">
+                <p>&copy; 2024 EcoDelivery. Все права защищены.</p>
+                <div class="flex gap-4 mt-4 md:mt-0">
+                    <button onclick="openModal('privacy')" class="hover:text-white transition">Политика конфиденциальности</button>
+                    <button onclick="openModal('terms')" class="hover:text-white transition">Условия использования</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="modal-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <!-- Order Modal -->
+        <div id="modal-order" class="modal-content bg-white rounded-2xl max-w-md w-full p-8 hidden relative animate-fade-in">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-stone-400 hover:text-stone-600">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="shopping-bag" class="w-8 h-8 text-emerald-600"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-stone-900">Оформить заказ</h3>
+                <p class="text-stone-600 mt-2">Заполните форму и мы свяжемся с вами</p>
+            </div>
+            <form id="order-form" onsubmit="handleOrder(event)" class="space-y-4">
+                <input type="text" name="name" placeholder="Ваше имя" required class="w-full px-4 py-3 border border-stone-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none">
+                <input type="tel" name="phone" placeholder="Телефон" required class="w-full px-4 py-3 border border-stone-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none">
+                <input type="text" name="address" placeholder="Адрес доставки" required class="w-full px-4 py-3 border border-stone-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none">
+                <!-- Web3Forms не требует скрытых полей для базовой работы -->
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-xl font-bold transition">
+                    Отправить заказ
+                </button>
+                <p class="text-xs text-stone-500 text-center">
+                    Работает в любой стране • Fallback на почтовый клиент при необходимости
+                </p>
+            </form>
+        </div>
+
+        <!-- Login Modal -->
+        <div id="modal-login" class="modal-content bg-white rounded-2xl max-w-md w-full p-8 hidden relative animate-fade-in">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-stone-400 hover:text-stone-600">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="user" class="w-8 h-8 text-amber-700"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-stone-900">Вход в аккаунт</h3>
+            </div>
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <input type="email" placeholder="Email" required class="w-full px-4 py-3 border border-stone-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none">
+                <input type="password" placeholder="Пароль" required class="w-full px-4 py-3 border border-stone-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none">
+                <button type="submit" class="w-full bg-amber-700 hover:bg-amber-800 text-white py-3 rounded-xl font-bold transition">
+                    Войти
+                </button>
+                <p class="text-center text-sm text-stone-500">
+                    Нет аккаунта? <button onclick="switchModal('register')" class="text-emerald-600 hover:underline">Зарегистрироваться</button>
+                </p>
+            </form>
+        </div>
+
+        <!-- Other Modals (Info) -->
+        <div id="modal-info" class="modal-content bg-white rounded-2xl max-w-md w-full p-8 hidden relative animate-fade-in">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-stone-400 hover:text-stone-600">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <div class="text-center">
+                <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="info" class="w-8 h-8 text-emerald-600"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-stone-900 mb-2" id="info-title">Информация</h3>
+                <p class="text-stone-600" id="info-text">Раздел в разработке</p>
+                <button onclick="closeModal()" class="mt-6 bg-stone-200 hover:bg-stone-300 text-stone-800 px-6 py-2 rounded-lg transition">
+                    Закрыть
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 right-4 bg-emerald-800 text-white px-6 py-4 rounded-xl shadow-2xl transform translate-y-20 transition-transform duration-300 z-50 flex items-center gap-3">
+        <i data-lucide="check-circle" class="w-5 h-5"></i>
+        <span id="toast-message">Успешно!</span>
+    </div>
+
+    <script src="calculator.js"></script>
+    <script src="main.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+<script src="https://deepsite.hf.co/deepsite-badge.js"></script>
+</body>
+</html>
